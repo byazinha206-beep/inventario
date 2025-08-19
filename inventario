@@ -1,0 +1,27 @@
+class Inventario:
+    def __init__(self):
+        self.__produtos = []
+
+    def add_product(self, produto):
+        self.__produtos.append(produto)
+
+    def remove_product(self, nome_produto):
+        for p in self.__produtos:
+            if p.nome.lower() == nome_produto.lower():
+                self.__produtos.remove(p)
+                return
+        raise ProductNotFoundError(nome_produto)
+
+    def list_products(self):
+        print("--- Lista de Produtos ---")
+        if not self.__produtos:
+            print("Nenhum produto no inventário.")
+        else:
+            for produto in self.__produtos:
+                print(produto)
+
+    def get_product(self, nome_produto):
+        for p in self.__produtos:
+            if p.nome.lower() == nome_produto.lower():
+                return p
+        raise ProductNotFoundError(nome_produto)
